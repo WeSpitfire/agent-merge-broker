@@ -4,12 +4,13 @@ This roadmap is organized by capability rather than promised release numbers or 
 **planned** are not available in the current npm package. See
 [Compatibility and current limits](docs/COMPATIBILITY.md) for the exact shipped boundary.
 
-## Now — consolidate the recoverable transaction core
+## Stable 1.0
 
-The 2026-12-31 UTC release plan goes directly to stable `1.0.0` through protected `main`.
-The [1.0 release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md)
-tracks the full and core packages separately. At the start of qualification, the full package's
-npm `latest` was `0.16.0` and both packages had `1.0.0-rc.2` on `next`.
+[Version 1.0.0](https://github.com/WeSpitfire/agent-merge-broker/releases/tag/v1.0.0)
+defines the first stable interfaces for Coordinate and trusted local-ref Gate validation.
+The [release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md)
+tracks the full and core packages separately.
+
 The baseline includes Coordinate mode: leases and commit receipts,
 deterministic batching, disposable-worktree validation, optional exact-candidate approval, signed
 provenance support, bound Git/GitHub publication, and recovery for interrupted publication,
@@ -113,10 +114,10 @@ consensus system, or automatic conflict-resolution engine.
 
 ## Conditions for `1.0`
 
-The `1.0` target is the Coordinate workflow plus trusted local-ref Gate validation, retention,
+The `1.0` scope is the Coordinate workflow plus trusted local-ref Gate validation, retention,
 diagnostics, and detached evidence. It does not require Gate merge authorization, remote submission,
 another forge, another database, HTTP hosting, a dashboard, or a workload sandbox. Existing Gate
-validation formats and commands are included in the intended stable contract.
+validation formats and commands are included in the stable contract.
 
 The following checks cover that scope.
 
