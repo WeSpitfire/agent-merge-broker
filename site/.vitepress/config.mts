@@ -4,35 +4,33 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = "https://github.com/WeSpitfire/agent-merge-broker";
-const SITE = "https://agentmerge.org";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-/**
- * Release facts shown on the landing page are read from the package itself, so version and
- * dependency changes cannot leave the site stale.
- */
-function projectFacts(): { version: string; dependencies: number } {
+function projectFacts() {
   const manifest = JSON.parse(readFileSync(path.join(repoRoot, "package.json"), "utf8")) as {
-    version: string;
+    homepage: string;
     dependencies?: Record<string, string>;
   };
-
-  return { version: manifest.version, dependencies: Object.keys(manifest.dependencies ?? {}).length };
+  // Pages deploys when release metadata lands on main, before npm publication.
+  // Keep the copy button on the published version used by the installation guide.
+  const guide = readFileSync(path.join(repoRoot, "docs/GETTING_STARTED.md"), "utf8");
+  const version = /^npm install --global agent-merge-broker@(\d+\.\d+\.\d+(?:-[\w.-]+)?)\r?$/mu.exec(guide)?.[1];
+  if (!version) throw new Error("Getting started must pin a published agent-merge-broker version.");
+  return { homepage: manifest.homepage, version, dependencies: Object.keys(manifest.dependencies ?? {}).length };
 }
 
 const project = projectFacts();
 
 export default defineConfig({
   title: "Agent Merge Broker",
-  titleTemplate: ":title · agentmerge.org",
+  titleTemplate: ":title · Agent Merge Broker",
   description:
     "Crash-recoverable repository transactions for code produced by agents and humans, with exact-candidate validation, approval, provenance, and forge reconciliation.",
-  // Served from the root of the custom domain (public/CNAME). Set SITE_BASE=/agent-merge-broker/
-  // to build for the old github.io subpath instead.
+  // GitHub Pages supplies its project path at deploy time. Local previews use the root.
   base: process.env.SITE_BASE ?? "/",
   cleanUrls: true,
   lastUpdated: true,
-  sitemap: { hostname: SITE },
+  sitemap: { hostname: project.homepage },
   head: [
     ["meta", { name: "theme-color", content: "#C4122C" }],
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
@@ -44,7 +42,7 @@ export default defineConfig({
         href: "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
       },
     ],
-    ["meta", { property: "og:site_name", content: "agentmerge.org" }],
+    ["meta", { property: "og:site_name", content: "Agent Merge Broker" }],
     ["meta", { property: "og:title", content: "Nobody pushes to main." }],
     [
       "meta",
@@ -54,7 +52,7 @@ export default defineConfig({
           "Agent Merge Broker: crash-recoverable repository transactions for code written by agents and humans. Play a shift at the claims window.",
       },
     ],
-    ["meta", { property: "og:url", content: SITE }],
+    ["meta", { property: "og:url", content: project.homepage }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { name: "twitter:card", content: "summary" }],
   ],

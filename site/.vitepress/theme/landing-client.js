@@ -964,7 +964,7 @@ function mountGame(el, reduceMotion) {
     wrap(g, grade, 60, 300, 620, 30);
     g.fillStyle = "#8C978F";
     g.font = "400 18px 'IBM Plex Mono', monospace";
-    g.fillText("agentmerge.org · Agent Merge Broker", 60, 580);
+    g.fillText("Agent Merge Broker · Night Shift", 60, 580);
     g.fillStyle = "#1A1D1F";
     g.font = "500 17px 'IBM Plex Mono', monospace";
     let y = 120;

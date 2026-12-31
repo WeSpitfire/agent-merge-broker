@@ -1,8 +1,7 @@
 # Reviewed public contract baselines
 
-These fixtures capture the current pre-1.0 source contract. They do not certify a released npm
-artifact or claim that the 1.0 release checklist is complete. Tests compare current behavior with
-the checked-in bytes; tests never regenerate their expected results.
+These fixtures capture the reviewed 1.0 source contract. Tests compare current behavior with
+the checked-in bytes. Registry publication and provenance are verified separately.
 
 - `public-api.txt` records root export lists and the emitted declarations behind the selected public
   symbols, including `MergeBroker` methods and shared input/result records. Comments and private

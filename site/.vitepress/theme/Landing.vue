@@ -5,7 +5,7 @@
   <div class="wrap">
     <div class="masthead">
       <a class="brand" href="#top">
-        <span class="word">agent<b>merge</b>.org</span>
+        <span class="word">Agent <b>Merge</b> Broker</span>
         <span class="ver">v{{ project.version }}</span>
       </a>
       <nav>
@@ -246,9 +246,9 @@
     <div class="fact"><dt>Runtime deps</dt><dd>{{ project.dependencies }}</dd></div>
     <div class="fact"><dt>Supply chain</dt><dd>SLSA provenance</dd></div>
     <div class="fact"><dt>License</dt><dd>Apache-2.0</dd></div>
-    <div class="fact"><dt>Formats</dt><dd>Versioned · pre-1.0</dd></div>
+    <div class="fact"><dt>Formats</dt><dd>Versioned</dd></div>
   </dl>
-  <p class="col muted" style="margin-top:1.5rem">Independent clones do not silently share leases, and on-disk formats may migrate before 1.0. <a :href="withBase('/docs/compatibility')">Read the compatibility matrix and current limits →</a></p>
+  <p class="col muted" style="margin-top:1.5rem">Linked worktrees share leases. Independent clones have separate broker state. <a :href="withBase('/docs/compatibility')">Read the compatibility matrix and current limits →</a></p>
 </section>
 
 <section id="docs">
@@ -307,7 +307,7 @@ import { computed, onMounted } from "vue";
 import { useData, withBase } from "vitepress";
 import { mountLanding } from "./landing-client.js";
 
-// Read from package.json at build time; see projectFacts in config.mts.
+// The installation guide pins the published version. See projectFacts in config.mts.
 const { theme } = useData();
 const project = computed(() => theme.value.project as { version: string; dependencies: number });
 

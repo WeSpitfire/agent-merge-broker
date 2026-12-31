@@ -6,9 +6,10 @@ This roadmap is organized by capability rather than promised release numbers or 
 
 ## Now — consolidate the recoverable transaction core
 
-Version `0.16.0` is the current npm `latest` baseline; published prerelease `1.0.0-rc.2`
-is on npm `next` and remains under [qualification](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/2026-09-29-rc2.md)
-for the remaining 1.0 gates.
+The 2026-12-31 UTC release plan goes directly to stable `1.0.0` through protected `main`.
+The [1.0 release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md)
+tracks the full and core packages separately. At the start of qualification, the full package's
+npm `latest` was `0.16.0` and both packages had `1.0.0-rc.2` on `next`.
 The baseline includes Coordinate mode: leases and commit receipts,
 deterministic batching, disposable-worktree validation, optional exact-candidate approval, signed
 provenance support, bound Git/GitHub publication, and recovery for interrupted publication,
@@ -117,8 +118,7 @@ diagnostics, and detached evidence. It does not require Gate merge authorization
 another forge, another database, HTTP hosting, a dashboard, or a workload sandbox. Existing Gate
 validation formats and commands are included in the intended stable contract.
 
-The project reaches `1.0` when adopters can depend on that scope. The checklist below is release
-qualification work, not a claim that a release candidate has already passed:
+The following checks cover that scope.
 
 - Freeze the documented CLI/JSON, root Node API, MCP inputs, errors, and format-specific compatibility
   rules. Reviewed declaration, representative CLI JSON, and MCP input-schema baselines guard changes;
@@ -142,9 +142,13 @@ qualification work, not a claim that a release candidate has already passed:
 - Map every supported external side effect to recovery tests, including selected fresh-process
   interruption/restart tests. State and audit are not one transaction; document that audit events
   may be missing after committed state and that unsupported filesystem durability is not promised.
-- Pass the complete supported OS/Node matrix on the exact release revision, install and exercise
-  the tested tarballs, and complete an adopter walkthrough of publication, approval, reconciliation,
-  restart, and upgrade. Confirm registry/provenance facts only after publication succeeds.
+- Carry forward the [protected GitHub trial on RC2](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/2026-09-29-rc2-live-github.md)
+  for the unchanged Coordinate workflow. The RC2 CLI and action exercised rejection, correction,
+  approval, protected publication, merge, restart, and reconciliation. An external walkthrough is
+  optional.
+- Pass all nine OS/Node checks on the exact stable revision and exercise both installed tarballs.
+  Full and core publish independently. Verify each package's version, `latest` tag, tarball digest,
+  and npm provenance after publication.
 - Publish the support window and a concise operational recovery/backup procedure for that scope.
 
 Software versions, repository protocol versions, and attestation predicate versions will remain
