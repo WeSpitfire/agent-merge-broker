@@ -4,28 +4,17 @@ This page states where Agent Merge Broker runs, which integrations are built in,
 project does not provide today. The distinction matters because the broker coordinates an
 integration authority; it is not a hosted agent platform or a distributed merge queue.
 
-The documentation site tracks the `main` branch and may be ahead of npm. Compare the package version
-with the topmost entry in the
-[changelog](https://github.com/WeSpitfire/agent-merge-broker/blob/main/CHANGELOG.md); if that current
-entry is **Unreleased**, it is source-checkout behavior until the next release is published. This
-page covers [published release candidate `1.0.0-rc.2`](https://www.npmjs.com/package/agent-merge-broker/v/1.0.0-rc.2),
-which is on npm `next`, while `0.16.0` remains on `latest`. Its
-[acceptance record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/2026-09-29-rc2.md)
-lists the remaining 1.0 gates. The `v0.14.0` and `v0.14.1` GitHub tags exist, but neither was
-published to npm.
+The documentation site tracks the `main` branch and can lead npm during a release.
+Consult the [1.0.0 release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md)
+for verification evidence and the [changelog](https://github.com/WeSpitfire/agent-merge-broker/blob/main/CHANGELOG.md)
+for upgrade notes.
 
 ## Interface stability and support
 
-From `1.0.0`, Agent Merge Broker follows [Semantic Versioning](https://semver.org/) for its stable
-interfaces. Before `1.0.0`, a minor release may still break them; every break is listed under
-**Breaking** in the changelog with its migration.
-
-The intended `1.0` scope is the Coordinate workflow and trusted local-ref Gate validation,
-retention, diagnostics, and detached validation evidence. Gate approval, publication, merge
-authorization, remote intake, and general Verify-mode admission are outside that scope. The shipped
-Gate validation interfaces are part of the compatibility promise; deferring Gate merging does not
-make those existing interfaces disposable. This is a release target, not a statement that `1.0` or
-its acceptance checks have shipped.
+Starting with `1.0.0`, Agent Merge Broker follows [Semantic Versioning](https://semver.org/)
+for its stable interfaces. This covers Coordinate and trusted local-ref Gate validation,
+retention, diagnostics and detached validation evidence. Gate approval, publication, merge
+authorization, remote intake and general Verify-mode admission remain outside that scope.
 
 **Stable interfaces:**
 
@@ -86,8 +75,7 @@ possible, a warning on stderr or in the JSON result. It is removed no earlier th
 release.
 
 **Support window:** the latest `1.x` minor release receives fixes. After `2.0.0` ships, the final
-`1.x` minor receives security fixes for 12 months. Before `1.0.0`, only the latest release is
-supported. A Node.js major that has reached end of life may be dropped in a minor release, and the
+`1.x` minor receives security fixes for 12 months. A Node.js major that has reached end of life may be dropped in a minor release, and the
 changelog announces it.
 
 The support window for fixing software is distinct from the supported starting formats of a
@@ -101,7 +89,7 @@ exercised exact npm tarballs from `0.12.0` through `0.16.0` against a source che
 continuation and exact-byte restore. Neither result certifies historical signing, integration,
 in-flight publication, earlier starting versions, or an exact 1.0 release candidate. Drain work
 before upgrading as directed in [Getting started](GETTING_STARTED.md#upgrade-the-broker). See the
-[1.0 checklist](../ROADMAP.md#conditions-for-10).
+[release evidence](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md).
 
 ## Installation footprint — 0.15.0
 

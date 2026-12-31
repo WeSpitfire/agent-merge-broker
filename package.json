@@ -1,6 +1,6 @@
 {
   "name": "agent-merge-broker",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0",
   "description": "Crash-recoverable repository transactions, validation, provenance, and exact-candidate approval for agents and humans.",
   "type": "module",
   "bin": {
@@ -63,12 +63,12 @@
   "bugs": {
     "url": "https://github.com/WeSpitfire/agent-merge-broker/issues"
   },
-  "homepage": "https://agentmerge.org",
+  "homepage": "https://wespitfire.github.io/agent-merge-broker/",
   "dependencies": {
-    "@modelcontextprotocol/server": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "commander": "^14.0.3",
     "picomatch": "^4.0.7",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",

@@ -23,6 +23,11 @@ Git repositories for transaction behavior, portable GitHub CLI fixtures, and sub
 termination/restart checks for recovery. Add a regression fixture for changes to leases, receipts,
 cherry-picking, validation, batching, or lifecycle transitions.
 
+If Gate reports `SUBMISSION_GIT_UNSUPPORTED` and names a Git environment variable, run verification
+from a clean shell. Some editors inject `GIT_CONFIG_COUNT` and indexed key/value pairs into child
+processes. Gate [rejects those overrides](docs/SECURITY.md#trusted-local-ref-intake) before it reads
+a candidate. Keep the check enabled and avoid sharing the values, which may contain credentials.
+
 ## Pull requests
 
 - Keep changes focused and explain any state or protocol compatibility impact.
@@ -52,4 +57,6 @@ project's participation expectations.
 
 ## Compatibility
 
-Until version 1.0, breaking changes are allowed but must increment the relevant on-disk `version` field and include a migration or a clear reset procedure. Never silently reinterpret existing state.
+Follow the [stable interface policy](docs/COMPATIBILITY.md#interface-stability-and-support).
+Breaking changes to stable interfaces require a major release. Document migrations for saved
+format changes and preserve existing signed evidence.

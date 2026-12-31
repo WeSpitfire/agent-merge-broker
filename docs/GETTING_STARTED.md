@@ -243,15 +243,17 @@ For a protected GitHub repository, a useful progression is:
    not part of the current topology proof.
 4. Enable `autoMerge` only after `merge-broker doctor` reports the host ready.
 
-Run the provenance verifier on broker pull requests with the composite action pinned to the release
-tag. It needs the head and base commits, so fetch full history:
+Pin the verifier to the same release as the broker. For the published RC2 install above, use the
+[RC2 workflow example](https://github.com/WeSpitfire/agent-merge-broker/blob/v1.0.0-rc.2/docs/GETTING_STARTED.md#4-choose-publication-deliberately).
+The following example uses the stable 1.0.0 tag. Use it with the matching npm version.
+Fetch full history so the verifier can read both commits.
 
 ```yaml
 - uses: actions/checkout@v4
   with:
     ref: ${{ github.event.pull_request.head.sha }}
     fetch-depth: 0
-- uses: WeSpitfire/agent-merge-broker/verify@v1.0.0-rc.2
+- uses: WeSpitfire/agent-merge-broker/verify@v1.0.0
 ```
 
 A pull request that can edit workflows can also edit this job. Require it through a repository
@@ -557,14 +559,21 @@ requests are recorded under the actor the server starts with, which tool calls c
 
 ### Require exact verification and approval
 
-Set `approval.required` to true, declare evidence and authorized actors, and use pull-request
-publication. Evidence and approval bind candidate SHA, base SHA, and policy revision. A correction
-creates a new candidate revision on the same pull request and invalidates the earlier evidence.
+Before integration, set `publish.mode` to `pull-request`, `publish.draft` to false and
+`approval.required` to true. In `approval`, set `policyRevision`, `requiredVerifications`
+(manual evidence), `requiredChecks` (GitHub check names) and `authorizedActors` (approvers).
 
-Approval is causal rather than a single local write. The broker records it, then observes that the
-same PR is still open at the exact candidate head, target branch, and base SHA before marking it
-confirmed. Policy, evidence, actor, review, conflict, head, or base drift after confirmation starts a
-durable revocation and disables a possibly live auto-merge queue before deleting approval locally.
+After publication, run `merge-broker batch sync <batch-id>` to collect checks, then
+`merge-broker --json batch show <batch-id>`. Use `candidate.sha`, `candidate.baseSha` and
+`candidate.policyRevision` in the [verification and approval commands](PROTOCOL.md#verify-and-approve-an-exact-candidate).
+Record each manual result with `batch verify`. Once all evidence passes, an authorized actor can
+run `batch approve`. A correction invalidates earlier evidence, so repeat these steps for the new head.
+
+The broker confirms approval only after observing the same open PR, head, target branch and base
+again. Check `candidate.approval.confirmedAt` and ensure `revocationRequestedAt` is absent.
+If changes to the policy, actors, evidence or PR invalidate approval, the broker records revocation
+and disables any live auto-merge queue before removing approval. Run `batch sync` after the merge
+to reconcile the batch and tasks.
 
 ### Let required CI make the complete decision
 
@@ -614,17 +623,30 @@ state directory.
 
 ### Upgrade the broker
 
-Upgrade every process that shares a repository's broker state together:
+Upgrade all readers of a shared repository together. The 1.0 upgrade rehearsal covered idle
+repositories on published versions from `0.12.0` through `0.16.0`. Read the changelog first.
 
-1. Stop the service or `serve` loop, MCP servers, and agents using the repository.
-2. Install the new version.
-3. Run `merge-broker migrate`. It exits `0` when everything is current. Otherwise it lists files to
-   upgrade and any file this release cannot read.
-4. If files are upgradable and none are blocked, run `merge-broker migrate --apply`. Originals are
-   kept under the reported backup directory.
-5. Run `merge-broker doctor`, then restart the service and agents.
+1. Pause new work. With the old CLI, run `merge-broker status`, finish active validations and
+   prepared batches, and use `merge-broker batch sync <batch-id>` to reconcile published work
+   through merge or closure. Resolve [interrupted operations](#recover-after-an-interrupted-process)
+   before proceeding. Record the CLI version and task IDs.
+2. Stop services, `serve` loops, MCP servers and agents across all linked worktrees. Locate Git's
+   common directory with `git rev-parse --path-format=absolute --git-common-dir`. Take a private
+   snapshot outside the repository of the entire configured `stateDirectory` beneath it (default
+   `merge-broker/`), including keys, tokens, receipts, archives and audit logs. Preserve permissions.
+   Include `merge-broker-gate-authority.json` alongside it if present, and back up the matching
+   repository policy, Git refs and objects, including retained Gate commits.
+3. Install the pinned new version everywhere. Run `merge-broker --json migrate`. Exit `0` means
+   current. Stop on an incomplete scan or blocked files. For pending changes only, run
+   `merge-broker migrate --apply` and repeat the preview. The [migration backup](PROTOCOL.md#upgrading-saved-formats)
+   covers only files rewritten by the command.
+4. Run `merge-broker doctor` and `merge-broker status`. Check the original tasks before restarting.
 
-Read the changelog's upgrade notes before step 4 for anything a migration cannot decide for you.
+Rehearse restoration in an isolated, offline copy with all services stopped. Set aside the
+upgraded runtime directory and restore the complete snapshot into a clean location with matching
+policy and Git data. Compare file bytes with the backup, then run the original CLI's `status` to
+confirm the old tasks. Never downgrade a live repository or assume restoring files reverses a
+remote push or merge.
 
 ### Upgrade with an in-flight pre-0.12 batch
 

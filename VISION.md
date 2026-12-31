@@ -135,9 +135,8 @@ The project will not make these its product identity:
 - a multi-tenant hosted service before workload isolation and authenticated identity exist; or
 - a family of packages and abstractions without a second implementation that needs them.
 
-## What stability should mean
+## Stability
 
-A `1.0` release should represent a compatibility promise, not simply a feature count. It requires
-documented migrations, immutable schema identifiers, conformance fixtures, stable adapter contracts,
-and a clearly versioned distinction between the software release, repository protocol, and any
-attestation predicate. Until then, pre-`1.0` formats may evolve as the gate boundary is proven.
+Version 1.0 defines a [compatibility contract](docs/COMPATIBILITY.md#interface-stability-and-support)
+backed by documented migrations, immutable schema identifiers, conformance fixtures and adapter
+contracts. The software, repository protocol and attestation predicates have separate versions.

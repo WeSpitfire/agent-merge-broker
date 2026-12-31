@@ -1,14 +1,33 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-12-31
+
+The first stable release covers the Coordinate workflow from path claims through protected
+publication, approval and reconciliation. Gate retains and validates trusted local Git refs
+and produces signed evidence for offline verification. Gate merge authorization remains planned.
+
+### Compatibility and upgrades
+
+- The [stable interfaces](docs/COMPATIBILITY.md#interface-stability-and-support) now follow
+  Semantic Versioning. Version 1.0 keeps the RC2 public interfaces and saved formats.
+- Node.js 22+ is required. Coordinate needs Git 2.31+ and Gate needs Git 2.46+.
+- Before upgrading, [drain in-flight work and back up the complete runtime](docs/GETTING_STARTED.md#upgrade-the-broker).
+  Upgrade all readers together, inspect migrations and check the repository with `doctor`.
+
+### Fixed
+
+- Raised the minimum MCP server SDK version to `2.6.0` and Zod to `4.6.7` to address
+  dependency advisories. The broker continues to use local stdio for MCP. The development
+  lockfile now resolves `fast-uri` to `3.1.9`.
+- Both npm packages link to the working [GitHub Pages site](https://wespitfire.github.io/agent-merge-broker/).
+  The landing page keeps the published install version while a release is being tested.
+- The upgrade guide now covers draining work, backing up runtime data and restoring an
+  isolated copy. The approval guide links the exact evidence and approval commands.
 
 ### Changed
 
-- The companion `agent-merge-broker-core` package had its first npm publication as
-  `1.0.0-rc.2`, bootstrapped by a maintainer from the release-verified core artifact. Later
-  versions publish through the release workflow with provenance once its trusted publisher is
-  configured. Documentation now names the published core version instead of marking core
-  unpublished.
+- The main package and the core distribution use the same stable version. Core excludes MCP.
+  Each package has its own npm publishing job and registry evidence.
 
 ## 1.0.0-rc.2 — 2026-09-29
 

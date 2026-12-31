@@ -1,31 +1,29 @@
-# Independent 1.0 candidate walkthrough
+# Optional adopter walkthrough
 
-Use this record only for a guide-following trial by someone other than the candidate's
-implementer. Keep it outside the release tag until the trial is complete. Use a disposable
-repository and synthetic files; never put a real project's secrets or unreviewed code in it.
+The [1.0 release decision](1.0.0.md) on 2026-12-31 UTC made external walkthroughs optional.
+Use this template to report how well the guide works. No independent sign-off is required.
+Use synthetic files in a disposable repository with permission for all credential use, pushes,
+pull requests, and merges. Keep secrets out of the report.
 
 ## Trial identity
 
-- Candidate npm version and dist-tag:
-- Candidate Git tag and immutable source SHA:
-- Date, operating system, Node.js, Git, and GitHub CLI versions:
-- Adopter (name or handle) and confirmation they did not implement the candidate:
-- Disposable repository and relevant PR/check links:
-- Full or core distribution used (check actual npm availability first):
+- Exact npm version, dist-tag, and full or core distribution
+- Git tag and immutable source SHA
+- UTC date, operating system, Node.js, Git, and GitHub CLI versions
+- Adopter name or handle
+- Disposable repository and relevant PR/check links
 
 ## Follow the published guide
 
 Start with [Getting started](../GETTING_STARTED.md) and [Releasing](../RELEASING.md).
-Use the exact candidate version, not a moving npm dist-tag. Record each result and any
-step where the guide required outside explanation.
+Pin the exact published version. Record each result and any step that required outside help.
 
-- [ ] Install the exact candidate from npm into a clean environment; confirm CLI version,
-      package identity, and `doctor` output.
-- [ ] Initialize a disposable Git repository and review its checked-in policy.
+- [ ] Install the exact package from npm into a clean environment. Confirm its identity and CLI version.
+- [ ] Initialize a disposable Git repository, review and commit its policy, and record `doctor` output.
 - [ ] Have two workers claim disjoint scopes and submit committed work without either
       worker pushing or merging the protected branch.
 - [ ] Observe one rejected validation and correct the worker input.
-- [ ] Assemble and validate the corrected batch; record the candidate SHA, base SHA,
+- [ ] Assemble and validate the corrected batch. Record the candidate SHA, base SHA,
       policy revision, and target repository.
 - [ ] Publish through a protected PR. Confirm validation and provenance checks apply
       to the exact head and that no merge occurs before approval.
@@ -35,17 +33,11 @@ step where the guide required outside explanation.
       and the batch end in `merged` without duplicate publication.
 - [ ] Follow the upgrade guide from an exact earlier published version using a separate
       disposable repository. Back up all broker runtime data, run migration/doctor, and
-      verify old state and new work; restore original bytes offline and check the old CLI
+      verify old state and new work. Restore original bytes offline and check the old CLI
       can read its own state. Do not downgrade a live repository.
-- [ ] If a guide step fails or needs undisclosed expertise, record the blocker instead
-      of checking it off.
 
 ## Outcome
 
-- Pass/fail and evidence links:
-- Unexpected behavior, missing instructions, or confusing terminology:
-- Any release-blocking issue and reproduction:
-- Adopter sign-off and date:
-
-A blank or implementer-completed copy is not independent acceptance evidence. A failed
-step remains a release blocker until corrected and repeated on the exact candidate.
+- Completed and failed steps with evidence links
+- Unexpected behavior, missing instructions, or confusing terminology
+- Reproduction steps for any issues
