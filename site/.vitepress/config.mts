@@ -11,12 +11,14 @@ function projectFacts() {
     homepage: string;
     dependencies?: Record<string, string>;
   };
-  // Pages deploys when release metadata lands on main, before npm publication.
-  // Keep the copy button on the published version used by the installation guide.
+  // Copy the guide's default command. The badge follows its verified pin because
+  // Pages can deploy changes to package.json before publication on npm.
   const guide = readFileSync(path.join(repoRoot, "docs/GETTING_STARTED.md"), "utf8");
+  const installCommand = /^npm install (?:-g|--global) agent-merge-broker(?=\r?$)/mu.exec(guide)?.[0];
+  if (!installCommand) throw new Error("Getting started must include the standard global install.");
   const version = /^npm install --global agent-merge-broker@(\d+\.\d+\.\d+(?:-[\w.-]+)?)\r?$/mu.exec(guide)?.[1];
   if (!version) throw new Error("Getting started must pin a published agent-merge-broker version.");
-  return { homepage: manifest.homepage, version, dependencies: Object.keys(manifest.dependencies ?? {}).length };
+  return { homepage: manifest.homepage, version, installCommand, dependencies: Object.keys(manifest.dependencies ?? {}).length };
 }
 
 const project = projectFacts();

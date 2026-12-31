@@ -32,7 +32,7 @@
       </div>
       <div class="cmd">
         <span class="sigil">$</span>
-        <span class="txt" id="install">npm install --global agent-merge-broker@{{ project.version }}</span>
+        <span class="txt" id="install">{{ project.installCommand }}</span>
         <button class="copy" data-copy="install">Copy</button>
       </div>
     </div>
@@ -198,8 +198,8 @@
 </section>
 
 <section id="demo">
-  <p class="eyebrow">The real thing</p>
-  <h2>Sixty seconds, no forge, no network.</h2>
+  <p class="eyebrow">Optional demo from source</p>
+  <h2>Try it in a temporary repository.</h2>
   <p class="col">Two workers race on a throwaway repository, a third is turned away for claiming ground someone else leased, and four commits land as one branch. It is also the project's acceptance test in CI: if this demo stops telling the truth, the build goes red.</p>
   <div class="cmd">
     <span class="sigil">$</span>
@@ -307,9 +307,9 @@ import { computed, onMounted } from "vue";
 import { useData, withBase } from "vitepress";
 import { mountLanding } from "./landing-client.js";
 
-// The installation guide pins the published version. See projectFacts in config.mts.
+// The installation guide supplies the command and published version.
 const { theme } = useData();
-const project = computed(() => theme.value.project as { version: string; dependencies: number });
+const project = computed(() => theme.value.project as { version: string; installCommand: string; dependencies: number });
 
 onMounted(() => {
   // VitePress only ever adds the `dark` class. Mirror an explicit light choice so the

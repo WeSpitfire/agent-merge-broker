@@ -6,6 +6,40 @@ Agent Merge Broker coordinates committed work, validates exact Git artifacts, an
 and optional approval bound to the recorded candidate and target. It runs locally with Git; the
 forge remains the final authority over the protected branch.
 
+## Install once, use across projects
+
+You need Node.js 22+ and Git 2.31+. If you're upgrading, [back up the runtime first](https://wespitfire.github.io/agent-merge-broker/docs/getting-started#upgrade-the-broker).
+
+```bash
+npm install -g agent-merge-broker
+```
+
+This [single package](https://www.npmjs.com/package/agent-merge-broker) includes the CLI,
+Node API and MCP server.
+
+## Set up a repository
+
+Run this in a clean checkout that uses `origin/main` as its base.
+
+```bash
+merge-broker init --base-ref origin/main
+```
+
+Review the detected validation commands in `.merge-broker/config.json`. They run with your
+permissions. Commit the shared policy and agent instructions, then check the setup.
+
+```bash
+git add .merge-broker AGENTS.md
+git commit -m 'Configure Agent Merge Broker'
+merge-broker doctor
+```
+
+The private signing key and runtime state stay in Git's common directory.
+See [Getting started](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/GETTING_STARTED.md#2-install-and-initialize)
+for the walkthrough.
+
+## How it works
+
 Choose the entry route that matches how work reaches your repository:
 
 - **Coordinate:** workers claim scope and submit commit receipts; the broker batches, validates,
@@ -16,72 +50,11 @@ Choose the entry route that matches how work reaches your repository:
 It does not spawn agents, resolve conflicts with AI, or replace your validators, reviewers, branch
 protection, or forge merge queue.
 
-## Version 1.0.0
+Gate requires Git 2.46+. Linux, macOS and Windows are supported. The GitHub CLI is required
+only for GitHub pull-request publication.
 
-The stable contract covers Coordinate and trusted local-ref Gate validation, retention,
-diagnostics and detached signed evidence. It includes the CLI, JSON results, public Node API,
-MCP tool inputs, error codes and saved formats. Gate approval, publication and merge
-authorization remain planned.
-
-**Requirements** are Node.js 22 or newer and Git 2.31+ for Coordinate or Git 2.46+ for Gate.
-Linux, macOS and Windows are supported. GitHub CLI is required only for GitHub pull-request
-publication.
-
-Before upgrading, [drain active work and back up the runtime](https://wespitfire.github.io/agent-merge-broker/docs/getting-started#upgrade-the-broker).
-See the [compatibility and support policy](https://wespitfire.github.io/agent-merge-broker/docs/compatibility),
-[changelog](https://github.com/WeSpitfire/agent-merge-broker/blob/main/CHANGELOG.md) and
-[release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md).
-
-## Try both routes locally
-
-These examples create and clean up temporary repositories and do not contact a forge:
-
-```bash
-git clone https://github.com/WeSpitfire/agent-merge-broker.git
-cd agent-merge-broker
-npm install
-npm run build
-npm run example
-npm run example:gate
-```
-
-The Coordinate example combines four commits from two workers and rejects an overlapping claim.
-The Gate example validates one candidate, rejects another, signs the accepted result, verifies it
-offline, and previews archival.
-
-## Install once, use across projects
-
-Install the [full npm package](https://www.npmjs.com/package/agent-merge-broker) once
-to use the CLI and MCP server across repositories.
-
-```bash
-npm install --global agent-merge-broker@1.0.0
-# From the repository you want to coordinate:
-merge-broker init --base main --base-ref origin/main --remote origin
-git add .merge-broker AGENTS.md
-git commit -m 'Configure Agent Merge Broker'
-merge-broker doctor
-```
-
-This does not add the broker to your project's `package.json` or `node_modules`. Prefer a
-project-local, lockfile-pinned dev dependency when a team or CI needs to reproduce the entire
-dependency tree. For pinned execution through npm's cache, or local installation instructions, see
-[Getting started](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/GETTING_STARTED.md#2-install-and-initialize).
-
-`agent-merge-broker-core` offers the same Coordinate/Gate CLI and core Node API
-without the MCP server or SDK dependency. Keep `agent-merge-broker` for MCP support and existing
-imports. Choose one package per installation because they share CLI aliases, and confirm the
-desired version is published for that package. Since 0.15.0, tarballs omit debug maps and long guides/examples while keeping
-runtime code, TypeScript definitions, schemas, templates, README, and license. Full source and
-guides remain on GitHub.
-
-Initialization detects validation commands the repository already declares. Review
-`.merge-broker/config.json` before using it: configuration is executable policy, and validators run
-with the broker user's permissions. The public signing key belongs in committed policy; the private
-key, runtime state, leases, and disposable worktrees live under Git's common directory.
-
-Coordinate operations read configuration from the controlled local checkout. Gate adoption and
-protected-branch provenance verification load their applicable policy from the exact protected base.
+Coordinate reads configuration from the controlled local checkout. Gate adoption and
+protected-branch provenance verification load policy from the exact protected base.
 
 ## Route 1: coordinate participating workers
 
@@ -147,6 +120,43 @@ retention options, and immutable [schema identities](https://github.com/WeSpitfi
 
 Gate accepts trusted local code. A disposable worktree is not an execution sandbox. Read the
 [security model](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/SECURITY.md) before choosing the broker host and credentials.
+
+## Advanced options
+
+### Smaller install without MCP
+
+If you only need the CLI and Node API, you can use `agent-merge-broker-core` **instead of**
+`agent-merge-broker`. Install only one package because both provide `amb` and `merge-broker`.
+See [advanced options](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/GETTING_STARTED.md#advanced-options)
+for the smaller install, version pins and project-local setup.
+
+### Try both routes locally
+
+The optional demos run from source in temporary repositories.
+
+```bash
+git clone https://github.com/WeSpitfire/agent-merge-broker.git
+cd agent-merge-broker
+npm install
+npm run build
+npm run example
+npm run example:gate
+```
+
+The Coordinate example combines four commits from two workers and rejects an overlapping claim.
+The Gate example validates one candidate, rejects another, signs the accepted result, verifies it
+offline, and previews archival.
+
+## Version 1.0.0
+
+The stable contract covers Coordinate and trusted local-ref Gate validation, retention,
+diagnostics and detached signed evidence. It includes the CLI, JSON results, public Node API,
+MCP tool inputs, error codes and saved formats. Gate approval, publication and merge
+authorization remain planned.
+
+See the [compatibility and support policy](https://wespitfire.github.io/agent-merge-broker/docs/compatibility),
+[changelog](https://github.com/WeSpitfire/agent-merge-broker/blob/main/CHANGELOG.md) and
+[release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md).
 
 ## Operate and contribute
 

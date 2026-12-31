@@ -1,113 +1,39 @@
 # Getting started
 
-This guide takes a repository from “agents commit independently” to one broker-owned integration
-path. Start locally, prove the Coordinate workflow with a small task, then enable remote
-publication. A separate section covers validation-only intake for a trusted Git ref assembled
-outside that workflow.
+[Agent Merge Broker](https://www.npmjs.com/package/agent-merge-broker) includes the CLI, Node API
+and local MCP server in one package. Install it once, then set up each repository you want to use.
 
-Use [Agent Merge Broker 1.0.0](https://www.npmjs.com/package/agent-merge-broker/v/1.0.0)
-for the full CLI, Node API and local MCP server. This guide pins that version for
-reproducibility. If you are upgrading, [drain active work and make a backup](#upgrade-the-broker)
-before installing.
+## 1. Check prerequisites
 
-For a smaller install without MCP, check the
-[core package history](https://www.npmjs.com/package/agent-merge-broker-core?activeTab=versions)
-for the matching stable version. Each distribution publishes independently.
-
-## Before you begin
-
-You need:
-
-- Node.js 22 or newer;
-- Git 2.31 or newer with worktree support;
-- a clean Git repository with a known base branch; and
-- GitHub CLI (`gh`) only if the broker will create pull requests.
-
-Windows, macOS, and Linux are supported. On Windows, make sure Git and Node are available to the
-same user account that will run the broker or its Scheduled Task.
-
-See [Compatibility and current limits](COMPATIBILITY.md) for the tested matrix, the precise Windows
-service model, release availability, and integrations that are not built in.
-
-The broker treats checked-in configuration as executable policy. Validator commands run on the
-integration host, so review `.merge-broker/config.json` like a CI workflow.
-
-## 1. Try the isolated demo
-
-The source repository contains a demo. It creates a throwaway repository, so it never touches
-your current project or needs forge credentials:
-
-```bash
-git clone https://github.com/WeSpitfire/agent-merge-broker.git
-cd agent-merge-broker
-npm install
-npm run build
-npm run example
-```
-
-You should see two non-overlapping workers accepted, an overlapping claim refused, and four commits
-assembled into one validated branch.
-
-For the trusted local-ref route, run `npm run example:gate` after building. This example
-creates a local bare remote and two candidate branches, shows a successful and rejected result,
-verifies detached signed evidence outside the repository, and previews archival. Both examples
-remove their temporary repositories unless `KEEP=1` is set.
+Use Node.js 22+ and Git 2.31+ on Linux, macOS or Windows. Gate requires Git 2.46+.
+You only need the GitHub CLI (`gh`) if the broker will create pull requests.
+If you're upgrading, [drain active work and back up the runtime](#upgrade-the-broker) first.
 
 ## 2. Install and initialize
 
-Install once outside your projects, then initialize each repository that needs coordination:
+```bash
+npm install -g agent-merge-broker
+```
+
+This installs the latest stable release without changing your project's dependencies.
+For other installation methods, see [Advanced options](#advanced-options).
+
+### Set up your repository
+
+Run this in a clean checkout that uses `origin/main` as its base.
 
 ```bash
-npm install --global agent-merge-broker@1.0.0
-# From the repository you want to coordinate:
-merge-broker init --base main --base-ref origin/main --remote origin
+merge-broker init --base-ref origin/main
+```
+
+Review the detected commands in `.merge-broker/config.json`. Validators run with your permissions.
+Commit the shared configuration and agent instructions, then check the setup.
+
+```bash
 git add .merge-broker AGENTS.md
 git commit -m 'Configure Agent Merge Broker'
 merge-broker doctor
 ```
-
-The global install keeps the broker's dependencies out of each project's `node_modules` and
-manifest; it still uses space in npm's global installation. Use the same reviewed version across
-your team. For global-install permission errors, use npm's documented
-[user-owned installation options](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally/).
-
-For occasional commands without a global install, request the package and executable explicitly:
-
-```bash
-npm exec --yes --package=agent-merge-broker@1.0.0 -- merge-broker doctor
-```
-
-[npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec/) uses npm's cache when the requested
-package is not installed locally; it does not add a dependency to your manifest. Cached copies
-still use disk space, and an exact top-level version does not replace a dependency lockfile.
-Avoid an unqualified `npx merge-broker` in an unconfigured project: the executable name is not
-the npm package name.
-
-For a repository-owned version and reproducible CI dependencies, install locally instead and commit
-both the manifest and lockfile:
-
-```bash
-npm install --save-dev --save-exact agent-merge-broker@1.0.0
-npm exec --no -- merge-broker doctor
-```
-
-Run `npm ci` in CI. The remaining examples assume the global `merge-broker` command; with a local
-installation, invoke it through a package script or prefix commands with `npm exec --no --`.
-Use a stable global or project-local installation for background services, whose launchers record
-the installed CLI's absolute path; do not anchor a service to an evictable npm-exec cache entry.
-
-### Choose the package — 0.15.0
-
-Version `0.15.0` adds `agent-merge-broker-core`: the Coordinate/Gate CLI and core Node API without
-the MCP server, SDK dependency, or `createMcpServer` export. The existing `agent-merge-broker`
-package keeps MCP support and its current API. Both share the `merge-broker`/`amb` commands, so
-choose one package per global or local installation, not both. Confirm the desired core version
-in npm's version history before installing it; the full package remains an independent option.
-
-Both tarballs keep runtime code, TypeScript declarations, schemas, initialization
-templates, README, and license. Debug maps are omitted; use a source-checkout build for debugging.
-Long guides/examples stay in the source repository instead of every installed copy. This changes
-distribution size, not broker validation or recovery.
 
 ### What initialization adds
 
@@ -513,8 +439,8 @@ not the command's current directory.
 
 ### Connect an MCP coding agent
 
-MCP requires the full `agent-merge-broker` package, not the companion core package. With the global
-installation above, configure `merge-broker-mcp` as a stdio server rooted at the repository:
+The standard install includes `merge-broker-mcp`. Configure it as a stdio server rooted at the
+repository.
 
 ```json
 {
@@ -748,3 +674,79 @@ remain separate. Back up important evidence and private keys independently.
 
 Continue with [Compatibility and current limits](COMPATIBILITY.md) for the supported boundary,
 [Architecture](ARCHITECTURE.md) for invariants, and [Protocol](PROTOCOL.md) when building an adapter.
+
+## Advanced options
+
+### Smaller install without MCP
+
+If you only need the CLI and Node API, install
+[`agent-merge-broker-core`](https://www.npmjs.com/package/agent-merge-broker-core) **instead of**
+`agent-merge-broker`. It omits the MCP server and SDK. Both packages provide `merge-broker` and
+`amb`, so install only one per project or global location.
+
+```bash
+npm install -g agent-merge-broker-core
+```
+
+Use the same [repository setup](#set-up-your-repository). For Node projects, import from
+`agent-merge-broker-core`. MCP exports such as `createMcpServer` are only in the standard package.
+
+### Pin a version
+
+To use [version 1.0.0](https://www.npmjs.com/package/agent-merge-broker/v/1.0.0) across your team,
+specify it explicitly.
+
+```bash
+npm install --global agent-merge-broker@1.0.0
+```
+
+For global installation permission errors, see npm's
+[user-owned installation options](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally/).
+
+### Install locally for a project or CI
+
+For reproducible CI installs, add the broker as a development dependency and commit both the
+manifest and lockfile.
+
+```bash
+npm install --save-dev --save-exact agent-merge-broker@1.0.0
+npm exec --no -- merge-broker doctor
+```
+
+Run `npm ci` in CI. This guide assumes a global installation. For a local installation, use a
+package script or prefix commands with `npm exec --no --`.
+Use a global or project-local installation for background services. Their launchers record the
+CLI's absolute path, and npm can evict cached copies.
+
+### Run without a global install
+
+For occasional commands, specify both the package and executable.
+
+```bash
+npm exec --yes --package=agent-merge-broker@1.0.0 -- merge-broker doctor
+```
+
+[npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec/) uses npm's cache when the requested
+package is not installed locally. It leaves the project manifest unchanged. Avoid an unqualified
+`npx merge-broker` because the executable and package names differ.
+
+### Try the isolated demo
+
+To try the broker without configuring a project, run the demo from a separate source checkout.
+The demo uses a temporary repository and needs no forge credentials.
+
+```bash
+git clone https://github.com/WeSpitfire/agent-merge-broker.git
+cd agent-merge-broker
+npm install
+npm run build
+npm run example
+```
+
+You should see two non-overlapping workers accepted, an overlapping claim refused, and four commits
+assembled into one validated branch.
+
+For the trusted local-ref route, run `npm run example:gate` after building. This example
+creates a local bare remote and two candidate branches, shows a successful and rejected result,
+verifies detached signed evidence outside the repository, and previews archival. Both examples
+remove their temporary repositories unless `KEEP=1` is set.

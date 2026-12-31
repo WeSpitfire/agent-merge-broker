@@ -92,18 +92,14 @@ Drain work before upgrading as directed in [Getting started](GETTING_STARTED.md#
 
 ## Installation footprint — 0.15.0
 
-The companion `agent-merge-broker-core` package shares the Coordinate/Gate CLI and core Node API
-without the MCP server, SDK dependency, or `createMcpServer` export. `agent-merge-broker` retains
-its existing MCP entry points and API. The packages share CLI aliases; choose one per installation.
-Check the [full](https://www.npmjs.com/package/agent-merge-broker?activeTab=versions) and
-[core](https://www.npmjs.com/package/agent-merge-broker-core?activeTab=versions) versions
-separately. A source tag does not establish registry availability.
+The [standard install](GETTING_STARTED.md#2-install-and-initialize) includes the CLI, Node API
+and MCP server. See [Advanced options](GETTING_STARTED.md#advanced-options) for a smaller install
+without MCP, version pins and project-local setup.
 
-Both tarballs retain runtime code, TypeScript definitions, schemas, templates, README, and license;
-debug maps are omitted, and long guides/examples remain in the source repository. A global
+The package includes runtime code, TypeScript definitions, schemas, templates, README and license.
+Debug maps are omitted, and long guides and examples remain in the source repository. A global
 installation keeps dependencies outside individual projects. Use a project-local dev dependency
 and lockfile when reproducible team/CI resolution is more important than sharing one installation.
-See [installation options](GETTING_STARTED.md#2-install-and-initialize).
 
 The new `storage show` command reports logical file sizes from metadata, not a total of allocated
 disk blocks or retained Git objects. `storage compact --older-than 30` previews lossless compression

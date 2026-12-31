@@ -59,6 +59,15 @@ test("the provenance action runs a real package executable outside the checked-o
   assert.match(action, /uses: actions\/setup-node@[0-9a-f]{40} # v\d+/u);
 });
 
+test("the README and getting started lead with one install and keep core under advanced options", () => {
+  for (const document of [readme, gettingStarted]) {
+    const [intro, advanced] = document.split(/^## Advanced options\r?$/mu);
+    assert.equal(intro!.match(/^```bash\r?\n([\s\S]*?)\r?\n```/mu)?.[1], "npm install -g agent-merge-broker");
+    assert.doesNotMatch(intro!, /agent-merge-broker-core/u);
+    assert.match(advanced?.split(/^## /mu)[0] ?? "", /agent-merge-broker-core/u);
+  }
+});
+
 test("the site redeploys when any canonical content source changes", () => {
   for (const source of ["site/**", "docs/**", "VISION.md", "ROADMAP.md", "SUPPORT.md", "package.json"]) {
     assert.match(siteWorkflow, new RegExp(`- ["']${source.replaceAll("*", "\\*")}["']`, "u"));
