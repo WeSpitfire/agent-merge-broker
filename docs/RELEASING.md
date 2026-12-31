@@ -100,8 +100,8 @@ After publication, check each package's exact version and `latest` tag. Compare 
 tarball's SHA-256 with its release manifest. Verify npm provenance identifies the package,
 downloaded bytes, source repository, release workflow, tag, and commit. Treat `gitHead` as
 optional metadata. Record each result separately, then update verified install pins in Getting
-started and release status in Compatibility and Roadmap. The site copies its install command
-from Getting started.
+started and release status in Compatibility and Roadmap. The homepage copies the standard install
+command from Getting started and reads the version badge from the pin under Advanced options.
 
 The composite action is documented with the same exact release tag, for example
 `WeSpitfire/agent-merge-broker/verify@v1.0.0` once published. Do not document a floating major tag unless that tag
