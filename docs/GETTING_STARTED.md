@@ -5,12 +5,14 @@ path. Start locally, prove the Coordinate workflow with a small task, then enabl
 publication. A separate section covers validation-only intake for a trusted Git ref assembled
 outside that workflow.
 
-This guide covers [published candidate version `1.0.0-rc.2`](https://www.npmjs.com/package/agent-merge-broker/v/1.0.0-rc.2)
-on npm's `next` channel. Pin that exact version for a trial; `latest` still points to `0.16.0`.
-The companion core package is published as
-[`agent-merge-broker-core@1.0.0-rc.2`](https://www.npmjs.com/package/agent-merge-broker-core/v/1.0.0-rc.2);
-its `latest` tag also points at the release candidate because npm assigns `latest` to a package's
-first version, so pin the exact version for a core install as well.
+Use [Agent Merge Broker 1.0.0](https://www.npmjs.com/package/agent-merge-broker/v/1.0.0)
+for the full CLI, Node API and local MCP server. This guide pins that version for
+reproducibility. If you are upgrading, [drain active work and make a backup](#upgrade-the-broker)
+before installing.
+
+For a smaller install without MCP, check the
+[core package history](https://www.npmjs.com/package/agent-merge-broker-core?activeTab=versions)
+for the matching stable version. Each distribution publishes independently.
 
 ## Before you begin
 
@@ -56,7 +58,7 @@ remove their temporary repositories unless `KEEP=1` is set.
 Install once outside your projects, then initialize each repository that needs coordination:
 
 ```bash
-npm install --global agent-merge-broker@1.0.0-rc.2
+npm install --global agent-merge-broker@1.0.0
 # From the repository you want to coordinate:
 merge-broker init --base main --base-ref origin/main --remote origin
 git add .merge-broker AGENTS.md
@@ -72,7 +74,7 @@ your team. For global-install permission errors, use npm's documented
 For occasional commands without a global install, request the package and executable explicitly:
 
 ```bash
-npm exec --yes --package=agent-merge-broker@1.0.0-rc.2 -- merge-broker doctor
+npm exec --yes --package=agent-merge-broker@1.0.0 -- merge-broker doctor
 ```
 
 [npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec/) uses npm's cache when the requested
@@ -85,7 +87,7 @@ For a repository-owned version and reproducible CI dependencies, install locally
 both the manifest and lockfile:
 
 ```bash
-npm install --save-dev --save-exact agent-merge-broker@1.0.0-rc.2
+npm install --save-dev --save-exact agent-merge-broker@1.0.0
 npm exec --no -- merge-broker doctor
 ```
 
@@ -243,10 +245,8 @@ For a protected GitHub repository, a useful progression is:
    not part of the current topology proof.
 4. Enable `autoMerge` only after `merge-broker doctor` reports the host ready.
 
-Pin the verifier to the same release as the broker. For the published RC2 install above, use the
-[RC2 workflow example](https://github.com/WeSpitfire/agent-merge-broker/blob/v1.0.0-rc.2/docs/GETTING_STARTED.md#4-choose-publication-deliberately).
-The following example uses the stable 1.0.0 tag. Use it with the matching npm version.
-Fetch full history so the verifier can read both commits.
+Pin the verifier to the same release as the broker. Fetch full history so the verifier
+can read the head and base commits.
 
 ```yaml
 - uses: actions/checkout@v4

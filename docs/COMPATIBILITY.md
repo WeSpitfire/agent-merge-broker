@@ -4,9 +4,9 @@ This page states where Agent Merge Broker runs, which integrations are built in,
 project does not provide today. The distinction matters because the broker coordinates an
 integration authority; it is not a hosted agent platform or a distributed merge queue.
 
-The documentation site tracks the `main` branch and can lead npm during a release.
-Consult the [1.0.0 release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md)
-for verification evidence and the [changelog](https://github.com/WeSpitfire/agent-merge-broker/blob/main/CHANGELOG.md)
+This page covers [version 1.0.0](https://github.com/WeSpitfire/agent-merge-broker/releases/tag/v1.0.0).
+See the [release record](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md)
+for package verification and the [changelog](https://github.com/WeSpitfire/agent-merge-broker/blob/main/CHANGELOG.md)
 for upgrade notes.
 
 ## Interface stability and support
@@ -84,22 +84,20 @@ without a `version`. In addition to constructed cases, a frozen fixture contains
 active state, and an archive emitted by the `v0.12.1` Git-tag source. Its provenance records the exact
 commit and file hashes; it was generated with current development dependencies, not captured from an
 installed historical npm tarball. Tests cover migration, original-byte backups, preserved task
-history, and subsequent registration. A separate [published-package upgrade rehearsal](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/2026-09-26-published-upgrades.md)
-exercised exact npm tarballs from `0.12.0` through `0.16.0` against a source checkout, including
-continuation and exact-byte restore. Neither result certifies historical signing, integration,
-in-flight publication, earlier starting versions, or an exact 1.0 release candidate. Drain work
-before upgrading as directed in [Getting started](GETTING_STARTED.md#upgrade-the-broker). See the
-[release evidence](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md).
+history, and subsequent registration.
+
+The [1.0 upgrade rehearsal](https://github.com/WeSpitfire/agent-merge-broker/blob/main/docs/acceptance/1.0.0.md#upgrade-scope)
+used idle repositories initialized with each published version from `0.12.0` through `0.16.0`.
+Drain work before upgrading as directed in [Getting started](GETTING_STARTED.md#upgrade-the-broker).
 
 ## Installation footprint — 0.15.0
 
 The companion `agent-merge-broker-core` package shares the Coordinate/Gate CLI and core Node API
 without the MCP server, SDK dependency, or `createMcpServer` export. `agent-merge-broker` retains
 its existing MCP entry points and API. The packages share CLI aliases; choose one per installation.
-Core registry publication has a separate bootstrap and release gate. Core's first registry
-publication is `1.0.0-rc.2`, bootstrapped from the release-verified artifact; a source tarball for
-any later version does not by itself establish registry availability.
-These packaging changes are introduced in `0.15.0`.
+Check the [full](https://www.npmjs.com/package/agent-merge-broker?activeTab=versions) and
+[core](https://www.npmjs.com/package/agent-merge-broker-core?activeTab=versions) versions
+separately. A source tag does not establish registry availability.
 
 Both tarballs retain runtime code, TypeScript definitions, schemas, templates, README, and license;
 debug maps are omitted, and long guides/examples remain in the source repository. A global
